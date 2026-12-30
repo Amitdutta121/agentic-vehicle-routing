@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Vehicle Routing · Amit Dutta</title>
+<meta name="description" content="New best-known solutions for vehicle routing benchmarks found with Agentic Vehicle Routing, an LLM-agent harness for vehicle routing. Amit Dutta, PhD student, University of Nevada, Reno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fbfaf7;
+    --ink: #1b1d22;
+    --ink-2: #4a4e57;
+    --rule: #e3e0d8;
+    --link: #1f3a5f;
+    --accent: #9a3412;
+    --measure: 64ch;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-optical-sizing: auto;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  ::selection { background: #f3d9cc; color: var(--ink); }
+  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: #a9b6c8; }
+  a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .page { max-width: 68rem; margin: 0 auto; padding: 4.5rem 1.5rem 3rem; }
+
+  header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 3.5rem; align-items: center; }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.02; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 .6rem; }
+  .affil { color: var(--ink-2); font-size: 1.05rem; margin: 0 0 1.8rem; }
+  .lede { font-size: 1.3rem; line-height: 1.45; max-width: 30ch; margin: 0 0 1.6rem; text-wrap: balance; }
+  .contact { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; padding: 0; margin: 0; list-style: none; font-size: .98rem; }
+
+  figure { margin: 0; }
+  figure svg, figure img { display: block; width: 100%; height: auto; }
+  figcaption { color: var(--ink-2); font-size: .88rem; line-height: 1.45; margin-top: .7rem; max-width: 40ch; }
+  figcaption .dot { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--accent); vertical-align: .05em; margin-right: .15em; }
+
+  section { margin-top: 5rem; max-width: var(--measure); }
+  section.wide { max-width: none; }
+  h2 { font-size: 1.45rem; letter-spacing: -0.01em; font-weight: 600; margin: 0 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--rule); }
+  p { margin: 0 0 1rem; }
+  .note { color: var(--ink-2); font-size: .92rem; max-width: var(--measure); margin-top: 1rem; }
+
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .98rem; }
+  th { text-align: left; font-weight: 600; font-size: .85rem; color: var(--ink-2); padding: .55rem 1rem .55rem 0; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+  td { padding: .8rem 1rem .8rem 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; white-space: nowrap; }
+  th.n, td.n { text-align: right; }
+  td.n { font-variant-numeric: tabular-nums lining-nums; }
+  td.inst { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .9rem; }
+  td.new { font-weight: 700; }
+  td.prev { color: var(--ink-2); }
+  .pending { color: var(--ink-2); font-style: italic; }
+
+  footer { margin-top: 5rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: .85rem; }
+
+  @media (max-width: 52rem) {
+    .page { padding-top: 3rem; }
+    header { grid-template-columns: 1fr; gap: 2.5rem; }
+    figure { max-width: 26rem; }
+    section { margin-top: 3.5rem; }
+  }
+  @media (max-width: 40rem) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody, tr, td { display: block; }
+    tr { padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+    tr:first-child { border-top: 1px solid var(--ink); }
+    td { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; border: 0; white-space: normal; }
+    td::before { content: attr(data-label); color: var(--ink-2); font-family: "Source Serif 4", Georgia, serif; font-size: .85rem; font-weight: 400; }
+    td.n { text-align: right; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div>
+    <h1>Amit Dutta</h1>
+    <p class="affil">PhD student, Computer Science &amp; Engineering, University of Nevada, Reno</p>
+    <p class="lede">LLM agents for hard combinatorial optimization, measured against the best-known solutions on public benchmarks. Current project: <a href="#approach">Agentic Vehicle Routing</a>.</p>
+    <ul class="contact">
+      <!-- TODO(real): add email / LinkedIn if wanted -->
+      <li><a href="https://github.com/Amitdutta121">GitHub</a></li>
+      <li><a href="https://github.com/Amitdutta121/agentic-vehicle-routing">Project repository</a></li>
+    </ul>
+  </div>
+  <figure>
+    <!-- TODO(real): swap to routes.svg once the BKS is accepted on CVRPLib -->
+    <img src="instance.svg" width="1020" height="1015" alt="The 4,534 customer locations and the depot of CVRPLib instance XL-n4535-k1134.">
+    <figcaption><span class="dot" aria-hidden="true"></span>Depot and 4,534 customers of XL-n4535-k1134 (vehicle capacity 4). The route plot of the new solution will be added once CVRPLib lists it.</figcaption>
+  </figure>
+</header>
+
+<section class="wide" aria-labelledby="bks">
+  <h2 id="bks">New best-known solutions</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Instance</th><th>Problem</th><th class="n">New BKS</th><th class="n">Previous BKS</th><th>Date</th><th>Verification</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="inst" data-label="Instance">XL-n4535-k1134</td>
+          <td data-label="Problem">CVRP</td>
+          <td class="n new" data-label="New BKS">1,203,499</td>
+          <td class="n prev" data-label="Previous BKS">1,203,500</td>
+          <td data-label="Date"><!-- TODO(real): date the site accepts it, YYYY-MM-DD --><span class="pending">submission pending</span></td>
+          <td data-label="Verification"><a href="https://galgos.inf.puc-rio.br/cvrplib/en/bounds/343">CVRPLib bound history</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">CVRPLib's own checker verifies each value when it is submitted. The bound history lists every BKS for an instance, so a result stays on record after it is later improved.</p>
+</section>
+
+<section aria-labelledby="approach">
+  <h2 id="approach">Agentic Vehicle Routing</h2>
+  <p>Agentic Vehicle Routing is the harness behind these results. An LLM coding agent receives the problem instance and a fixed time limit, then designs and runs its own improvement heuristic. Method details, code and a write-up will be posted here.</p>
+</section>
+
+<footer>Last updated <!-- TODO(real): update on each change -->December 2026</footer>
+
+</div>
+</body>
+</html>
