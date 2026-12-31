@@ -107,45 +107,101 @@
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Instance</th><th>Problem</th><th class="n">New BKS</th><th class="n">Previous BKS</th><th>Date</th><th>Verification</th></tr>
+        <tr><th>Instance</th><th>Problem</th><th class="n">Best value</th><th class="n">Previous BKS</th><th>Status</th><th>Verification</th></tr>
       </thead>
       <tbody>
         <tr>
           <td class="inst" data-label="Instance">XL-n4535-k1134</td>
           <td data-label="Problem">CVRP</td>
-          <td class="n new" data-label="New BKS">1,203,499</td>
+          <td class="n new" data-label="Best value">1,203,499</td>
           <td class="n prev" data-label="Previous BKS">1,203,500</td>
-          <td data-label="Date">2026-12-31</td>
+          <td data-label="Status">Current BKS</td>
           <td data-label="Verification"><a href="https://galgos.inf.puc-rio.br/cvrplib/en/bounds/343">CVRPLib bound history</a></td>
-        </tr>
-        <tr>
-          <td class="inst" data-label="Instance">XL-n1048-k237</td>
-          <td data-label="Problem">CVRP</td>
-          <td class="n new" data-label="New BKS">380,069</td>
-          <td class="n prev" data-label="Previous BKS">380,070</td>
-          <td data-label="Date">2026-12-31</td>
-          <td data-label="Verification"><a href="https://galgos.inf.puc-rio.br/cvrplib/en/bounds/280">CVRPLib bound history</a></td>
         </tr>
         <tr>
           <td class="inst" data-label="Instance">XL-n2681-k540</td>
           <td data-label="Problem">CVRP</td>
-          <td class="n new" data-label="New BKS">797,787</td>
+          <td class="n new" data-label="Best value">797,787</td>
           <td class="n prev" data-label="Previous BKS">797,795</td>
-          <td data-label="Date">2026-12-31</td>
+          <td data-label="Status"><span class="pending">Improved by R. Annaert (797,750)</span></td>
           <td data-label="Verification"><a href="https://galgos.inf.puc-rio.br/cvrplib/en/bounds/315">CVRPLib bound history</a></td>
+        </tr>
+        <tr>
+          <td class="inst" data-label="Instance">XL-n1048-k237</td>
+          <td data-label="Problem">CVRP</td>
+          <td class="n new" data-label="Best value">380,065</td>
+          <td class="n prev" data-label="Previous BKS">380,067</td>
+          <td data-label="Status">Current BKS</td>
+          <td data-label="Verification"><a href="https://galgos.inf.puc-rio.br/cvrplib/en/bounds/280">CVRPLib bound history</a></td>
         </tr>
         <tr>
           <td class="inst" data-label="Instance">XL-n6305-k1042</td>
           <td data-label="Problem">CVRP</td>
-          <td class="n new" data-label="New BKS">1,175,633</td>
-          <td class="n prev" data-label="Previous BKS">1,175,634</td>
-          <td data-label="Date">2026-12-31</td>
+          <td class="n new" data-label="Best value">1,175,585</td>
+          <td class="n prev" data-label="Previous BKS">1,175,592</td>
+          <td data-label="Status">Current BKS</td>
           <td data-label="Verification"><a href="https://galgos.inf.puc-rio.br/cvrplib/en/bounds/358">CVRPLib bound history</a></td>
         </tr>
       </tbody>
     </table>
   </div>
   <p class="note">CVRPLib's own checker verifies each value when it is submitted. The bound history lists every BKS for an instance, so a result stays on record after it is later improved.</p>
+</section>
+
+<section class="wide" aria-labelledby="history">
+  <h2 id="history">Submission history</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Instance</th><th class="n">Value</th><th>Submitted</th><th>Improved on</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="inst" data-label="Instance"><a href="https://galgos.inf.puc-rio.br/cvrplib/en/bounds/280">XL-n1048-k237</a></td>
+          <td class="n" data-label="Value">380,065</td>
+          <td data-label="Submitted">2026-12-31 19:27</td>
+          <td data-label="Improved on">380,067 (R. Annaert)</td>
+          <td data-label="Status">Current BKS</td>
+        </tr>
+        <tr>
+          <td class="inst" data-label="Instance"><a href="https://galgos.inf.puc-rio.br/cvrplib/en/bounds/358">XL-n6305-k1042</a></td>
+          <td class="n" data-label="Value">1,175,585</td>
+          <td data-label="Submitted">2026-12-31 19:26</td>
+          <td data-label="Improved on">1,175,592 (R. Annaert)</td>
+          <td data-label="Status">Current BKS</td>
+        </tr>
+        <tr>
+          <td class="inst" data-label="Instance"><a href="https://galgos.inf.puc-rio.br/cvrplib/en/bounds/358">XL-n6305-k1042</a></td>
+          <td class="n" data-label="Value">1,175,633</td>
+          <td data-label="Submitted">2026-12-31 10:24</td>
+          <td data-label="Improved on">1,175,634 (R. Annaert)</td>
+          <td data-label="Status"><span class="pending">Improved by R. Annaert to 1,175,604 at 12:00</span></td>
+        </tr>
+        <tr>
+          <td class="inst" data-label="Instance"><a href="https://galgos.inf.puc-rio.br/cvrplib/en/bounds/315">XL-n2681-k540</a></td>
+          <td class="n" data-label="Value">797,787</td>
+          <td data-label="Submitted">2026-12-31 10:18</td>
+          <td data-label="Improved on">797,795 (R. Annaert)</td>
+          <td data-label="Status"><span class="pending">Improved by R. Annaert to 797,753 at 12:10</span></td>
+        </tr>
+        <tr>
+          <td class="inst" data-label="Instance"><a href="https://galgos.inf.puc-rio.br/cvrplib/en/bounds/280">XL-n1048-k237</a></td>
+          <td class="n" data-label="Value">380,069</td>
+          <td data-label="Submitted">2026-12-31 10:17</td>
+          <td data-label="Improved on">380,070 (R. Annaert)</td>
+          <td data-label="Status"><span class="pending">Improved by R. Annaert to 380,067 at 12:04</span></td>
+        </tr>
+        <tr>
+          <td class="inst" data-label="Instance"><a href="https://galgos.inf.puc-rio.br/cvrplib/en/bounds/343">XL-n4535-k1134</a></td>
+          <td class="n" data-label="Value">1,203,499</td>
+          <td data-label="Submitted">2026-12-31 05:37</td>
+          <td data-label="Improved on">1,203,500 (EvolveOR)</td>
+          <td data-label="Status">Current BKS</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Every value submitted to CVRPLib, newest first. Times are the timestamps CVRPLib records.</p>
 </section>
 
 <section aria-labelledby="approach">
